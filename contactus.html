@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--cyan:#69f5f1;--mint:#79efce;--white:#efffff;--muted:#b2cbd5;--line:rgba(105,245,241,.27)}
+:root{--cyan:#69f5f1;--mint:#79efce;--white:#efffff;--muted:#b2cbd5;--line:rgba(105,245,241,.27);--max: 1160px;}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--white);background:#031426}
 body{overflow-x:hidden}
@@ -19,9 +19,22 @@ a{color:inherit;text-decoration:none}
 .bg{position:absolute;inset:0;z-index:-4;background:url("contactus_bg.png") center center/cover no-repeat}
 .shade{position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(2,13,30,.94) 0%,rgba(3,20,42,.86) 35%,rgba(3,20,42,.55) 56%,rgba(3,18,35,.12) 100%),linear-gradient(0deg,rgba(2,12,27,.48),transparent 48%,rgba(2,12,27,.12))}
 #sparkles{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;mix-blend-mode:screen}
-.topbar{height:76px;position:absolute;z-index:5;left:5.2%;right:5.2%;top:0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(143,235,239,.16)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em;font-size:15px}
-.brand-mark{width:37px;height:37px;display:block;object-fit:cover;clip-path:polygon(50% 0,100% 27%,100% 73%,50% 100%,0 73%,0 27%);filter:drop-shadow(0 0 9px rgba(105,245,241,.35));border:1px solid rgba(105,245,241,.7)}
+.topbar {
+      position: fixed; inset: 0 0 auto; z-index: 20; height: 76px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(5vw, calc((100vw - var(--max))/2));
+      background: rgba(2, 12, 22, .78); border-bottom: 1px solid rgba(69,243,243,.15);
+      backdrop-filter: blur(16px);
+    }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+.brand-mark { width: 46px; height: 46px; flex: 0 0 46px; display:grid; place-items:center; border-radius: 10px; background: linear-gradient(145deg, rgba(43,190,230,.13), rgba(39,231,180,.07)); border: 1px solid rgba(111,244,250,.38); box-shadow: 0 0 20px rgba(69,243,243,.18), inset 0 0 14px rgba(69,243,243,.08); overflow:hidden; }
+.brand-mark img { display:block; width:100%; height:100%; object-fit:contain; filter: drop-shadow(0 0 5px rgba(69,243,243,.35)); }
+.brand small { display:block; color:var(--muted); font: 500 10px "Barlow Condensed",sans-serif; letter-spacing:.2em; }
+.nav { display:flex; align-items:center; gap: clamp(14px,2.5vw,32px); }
+.nav a { text-decoration:none; color:#c8e2e9; font-size:13px; transition:color .2s; }
+.nav a:hover { color:var(--cyan); }
+.nav .nav-cta { padding:9px 16px; border:1px solid rgba(69,243,243,.55); border-radius:3px; color:var(--cyan); }
+.menu-toggle { display:none; border:1px solid var(--line); background:transparent; color:var(--cyan); padding:7px 11px; border-radius:4px; font-size:20px; }
 .brand small{display:block;font:600 10px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#8cbac8;margin-top:2px}
 .top-label{font:600 11px "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#9bcbd2}
 main{width:min(1120px,89.6%);margin:0 auto;min-height:100svh;display:flex;align-items:center;padding:104px 0 48px}
@@ -51,18 +64,23 @@ h1 span{color:#8ff9e5}
 .back-link{font-size:11px;font-weight:700;padding:8px 12px;border:1px solid var(--line);color:#a9f7f2;white-space:nowrap;transition:.2s}
 .back-link:hover{background:linear-gradient(110deg,#67f0e7,#80e9c8);color:#032536;border-color:transparent}
 .footer{position:absolute;right:5.2%;bottom:13px;font:10px "Barlow Condensed",sans-serif;letter-spacing:.15em;color:rgba(190,224,230,.48)}
-@media(max-width:900px){
+@media(max-width:850px){
  .content{width:min(650px,70%)}
  .bg{background-position:58% center}
  .shade{background:linear-gradient(90deg,rgba(2,13,30,.96),rgba(3,20,42,.86) 52%,rgba(3,18,35,.3)),linear-gradient(0deg,rgba(2,12,27,.5),transparent)}
 }
-@media(max-width:650px){
+@media(max-width:620px){
  .page{min-height:100svh}
  .bg{background-position:61% center}
  .shade{background:linear-gradient(90deg,rgba(2,13,30,.95),rgba(3,20,42,.83) 66%,rgba(3,18,35,.48)),linear-gradient(0deg,rgba(2,12,27,.6),transparent)}
- .topbar{left:19px;right:19px;height:62px}
- .brand{font-size:13px;gap:9px}.brand-mark{width:32px;height:32px}.brand small{font-size:9px}.top-label{font-size:8px;letter-spacing:.12em}
- main{width:auto;min-height:100svh;margin:0 15px;padding:88px 0 35px;align-items:center}
+ .topbar { height:66px; padding:0 20px; }
+      .brand { font-size:13px; }
+      .brand small { font-size:9px; }
+      .menu-toggle { display:block; }
+      .nav { display:none; position:absolute; top:65px; left:0; right:0; padding:18px 22px 22px; background:rgba(2,12,22,.97); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:14px; }
+      .nav.open { display:flex; }
+      .nav a { padding:5px 0; }
+      .nav .nav-cta { text-align:center; }
  .content{width:100%;padding:20px 16px}
  .kicker{font-size:10px}h1{font-size:31px}.subtitle{font-size:10px;margin-bottom:12px}
  .intro{font-size:11px;margin-bottom:13px}
@@ -72,9 +90,12 @@ h1 span{color:#8ff9e5}
  .web-links{gap:7px;margin-top:10px}.web-link{padding:9px;font-size:10px}
  .bottom{align-items:flex-start}.note{font-size:9px}.back-link{font-size:10px;padding:7px 9px}
  .footer{display:none}
-}
-@media(max-width:380px){.top-label{display:none}.web-links{grid-template-columns:1fr}.contact-item{padding:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+     }
+@media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+
 </style>
 </head>
 <body>
@@ -85,7 +106,16 @@ h1 span{color:#8ff9e5}
    <img class="brand-mark" src="2027ee_techcamp_LOGO.jpg" alt="鳳凰科技研習營 LOGO">
    <span>2027 成大電機鳳凰科技教師研習營<small>2027 NCKU EE PHOENIX TECHNOLOGY CAMP</small></span>
   </a>
-  <span class="top-label">EXPLORE · CONNECT · INSPIRE</span>
+<button class="menu-toggle" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="主要導覽">
+      <a href="index.html">首頁</a>
+      <a href="signup.html">報名連結</a>
+      <a href="about_camp.html">關於營隊</a>
+	<a href="courseintroduce.html">活動介紹</a>
+      <a href="contactus.html">聯絡資訊</a>
+<a href="news.html">最新消息</a>
+      <a href="otherevent.html">其他營隊</a>
+    </nav>
  </header>
  <main>
   <section class="content" aria-labelledby="page-title">
@@ -119,13 +149,27 @@ h1 span{color:#8ff9e5}
    </div>
    <div class="bottom">
     <div class="note">NCKU DEPARTMENT OF ELECTRICAL ENGINEERING<br>歡迎透過電子郵件或電話洽詢。</div>
-    <a class="back-link" href="index.html">返回首頁 ↗</a>
+    
    </div>
   </section>
  </main>
  <div class="footer">© 2027 NATIONAL CHENG KUNG UNIVERSITY · DEPARTMENT OF ELECTRICAL ENGINEERING</div>
 </div>
 <script>
+// 行動版導覽選單
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const opened = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(opened));
+      menuButton.textContent = opened ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+    }));
+
 (()=>{const c=document.getElementById('sparkles'),x=c.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let w=0,h=0,dpr=1,pts=[],raf=0;
 function resize(){const r=c.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);x.setTransform(dpr,0,0,dpr,0,0);pts=Array.from({length:Math.min(50,Math.floor(w/24))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,p:Math.random()*6.28,v:.008+Math.random()*.018}));draw()}
 function draw(){x.clearRect(0,0,w,h);for(const p of pts){if(!reduced)p.p+=p.v;x.globalAlpha=.13+(Math.sin(p.p)+1)*.25;x.fillStyle='#a8ffff';x.shadowColor='#55edff';x.shadowBlur=10;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}x.globalAlpha=1;x.shadowBlur=0}

@@ -113,10 +113,14 @@
       <span>2027 成大電機鳳凰科技教師研習營<small>2027 NCKU EE PHOENIX TECHNOLOGY CAMP</small></span>
     </a>
     <button class="menu" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
-    <nav aria-label="主要導覽">
-      <a href="courseintroduce.html">活動介紹</a>
-      <a class="active" href="#news">最新消息</a>
-      <a class="nav-btn" href="#news">NEWS &amp; UPDATES</a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="index.html">首頁</a>
+      <a href="signup.html">報名連結</a>
+      <a href="about_camp.html">關於營隊</a>
+	<a href="courseintroduce.html">活動介紹</a>
+      <a href="contactus.html">聯絡資訊</a>
+<a href="news.html">最新消息</a>
+      <a href="otherevent.html">其他營隊</a>
     </nav>
   </header>
 
@@ -158,11 +162,7 @@
             <div class="news-body"><h3>兩日活動流程公開</h3><p>第一天安排系所介紹、科技講座、藍芽音響實作與晚宴；第二天則有招生講座、科技講座、實驗室參觀及交流座談。</p></div>
             <span class="tag">議程公告</span>
           </article>
-          <article class="news-card reveal">
-            <div class="date">REMINDER<small>行前提醒</small></div>
-            <div class="news-body"><h3>第二天集合與行李寄放提醒</h3><p>第二天 08:30 請於太子文旅 1 樓廣場集合，接著步行至系館；行李可先寄放在飯店大廳。</p></div>
-            <span class="tag">行前提醒</span>
-          </article>
+          
         </div>
         <div class="notice reveal">以上為目前已整理的活動資訊；若有新增公告，將持續更新於此頁。</div>
       </div>
@@ -172,8 +172,8 @@
       <div class="reveal">
         <div class="kicker" style="justify-content:center">EXPLORE THE CAMP</div>
         <h2>探索兩天的科技旅程</h2>
-        <p>從活動介紹與完整議程，認識鳳凰科技教師研習營的每個精彩時刻。</p>
-        <a class="button" href="courseintroduce.html">前往活動介紹 ↗</a>
+        <p>從活動時間與第一手消息，不漏接鳳凰科技教師研習營的每個精彩時刻。</p>
+        <a class="button" href="#top">回到頁面頂端 ↑</a>
       </div>
     </section>
   </main>
@@ -188,45 +188,153 @@
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
     // 同心電波由背景圖左側的訊號發射點向外擴散，並以微光粒子強化科技感。
-    (() => {
-      const canvas=document.getElementById('wave-canvas'),ctx=canvas.getContext('2d');
-      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let w=0,h=0,dpr=1,raf=0,rings=[],stars=[];
-      const origin=()=>({x:w*.252,y:h*.255});
-      function resize(){
-        const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);
-        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-        rings=Array.from({length:5},(_,i)=>({radius:i*44+8,alpha:.5-i*.065}));
-        stars=Array.from({length:w<650?38:75},()=>({x:Math.random()*w,y:Math.random()*h,size:Math.random()*1.5+.4,phase:Math.random()*6.28,speed:Math.random()*.035+.008}));
-        if(reduced)draw(0);
-      }
-      function draw(t){
-        ctx.clearRect(0,0,w,h);
-        const o=origin(),max=Math.max(w,h)*.72;
-        rings.forEach((ring,i)=>{
-          const radius=reduced?ring.radius:(ring.radius+(t*.055+i*44)%max);
-          const fade=reduced?ring.alpha:Math.max(0,1-radius/max)*.48;
-          if(fade<=0)return;
-          ctx.save();ctx.globalAlpha=fade;ctx.strokeStyle=i%2?'#62f6f2':'#8dfdff';ctx.lineWidth=1.5;
-          ctx.shadowColor='#38eaff';ctx.shadowBlur=13;
-          ctx.beginPath();ctx.ellipse(o.x,o.y,radius,radius*.34,0,0,Math.PI*2);ctx.stroke();ctx.restore();
-        });
-        // 發射源核心微光
-        const pulse=reduced?1:.72+Math.sin(t*.003)*.18;
-        const glow=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,34*pulse);
-        glow.addColorStop(0,'rgba(180,255,255,.8)');glow.addColorStop(.25,'rgba(45,236,255,.25)');glow.addColorStop(1,'rgba(45,236,255,0)');
-        ctx.fillStyle=glow;ctx.beginPath();ctx.arc(o.x,o.y,34*pulse,0,Math.PI*2);ctx.fill();
-        stars.forEach(s=>{
-          if(!reduced)s.phase+=s.speed;
-          const a=.2+(Math.sin(s.phase)+1)*.32;
-          ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#9cffff';ctx.shadowColor='#36edff';ctx.shadowBlur=9;
-          ctx.beginPath();ctx.arc(s.x,s.y,s.size,0,Math.PI*2);ctx.fill();ctx.restore();
-        });
-      }
-      function animate(time){if(document.hidden||reduced)return;draw(time);raf=requestAnimationFrame(animate)}
-      function start(){cancelAnimationFrame(raf);if(reduced){draw(0);return}if(!document.hidden)raf=requestAnimationFrame(animate)}
-      addEventListener('resize',resize);document.addEventListener('visibilitychange',start);resize();start();
-    })();
+    
+
+(() => {
+  const canvas = document.getElementById('wave-canvas');
+  if (!canvas || canvas.dataset.initialized) return;
+  canvas.dataset.initialized = 'true';
+
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 效能設定
+  const FPS = 24;
+  const FRAME_INTERVAL = 1000 / FPS;
+  const MAX_PARTICLES = 42;
+
+  let w = 0, h = 0, dpr = 1;
+  let particles = [];
+  let raf = 0;
+  let timer = 0;
+  let resizeTimer = 0;
+
+  // 預先製作粒子光暈，只執行一次
+  const sprite = document.createElement('canvas');
+  sprite.width = 32;
+  sprite.height = 32;
+
+  const sctx = sprite.getContext('2d');
+
+  const gradient = sctx.createRadialGradient(
+    16, 16, 0,
+    16, 16, 15
+  );
+
+  gradient.addColorStop(0, 'rgba(220,255,255,1)');
+  gradient.addColorStop(0.15, 'rgba(130,245,255,0.8)');
+  gradient.addColorStop(0.45, 'rgba(70,220,255,0.25)');
+  gradient.addColorStop(1, 'rgba(50,200,255,0)');
+
+  sctx.fillStyle = gradient;
+  sctx.fillRect(0, 0, 32, 32);
+
+  // 建立粒子
+  function createParticles() {
+    const count = Math.max(
+      14,
+      Math.min(MAX_PARTICLES, Math.floor(w * h / 26000))
+    );
+
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+
+      size: Math.random() * 6 + 8,
+
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.0005 + 0.0002,
+
+      opacity: Math.random() * 0.3 + 0.2
+    }));
+  }
+
+  // 畫面尺寸調整
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+
+    w = rect.width;
+    h = rect.height;
+
+    // 降低高解析度螢幕的繪製成本
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    createParticles();
+  }
+
+  // 繪製粒子
+  function draw(time) {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const p of particles) {
+      // 只改變透明度，不重新計算位置
+      const flicker =
+        0.7 + Math.sin(time * p.speed + p.phase) * 0.3;
+
+      ctx.globalAlpha = p.opacity * flicker;
+
+      // 使用預先製作的光暈圖片
+      ctx.drawImage(
+        sprite,
+        p.x - p.size / 2,
+        p.y - p.size / 2,
+        p.size,
+        p.size
+      );
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  // 低頻率動畫循環
+  function animate(time) {
+    if (document.hidden) return;
+
+    draw(time);
+
+    timer = setTimeout(() => {
+      raf = requestAnimationFrame(animate);
+    }, FRAME_INTERVAL);
+  }
+
+  // 啟動與暫停
+  function start() {
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+
+    if (reduced) {
+      draw(0);
+      return;
+    }
+
+    if (!document.hidden) {
+      raf = requestAnimationFrame(animate);
+    }
+  }
+
+  // 防止視窗尺寸變化時重複初始化
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+      resize();
+      start();
+    }, 120);
+  });
+
+  document.addEventListener('visibilitychange', start);
+
+  resize();
+  start();
+})();
+
   </script>
 </body>
 </html>
